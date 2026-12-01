@@ -1,5 +1,8 @@
 [build]
   publish = "."
 
-# This is a plain static HTML/CSS/JavaScript site.
-# No build command or environment variables are required for the current source.
+# Static HTML/CSS/JavaScript site with a server-side Netlify Function for form notifications.
+# Set BREVO_API_KEY in Netlify environment variables; never place it in frontend files.
+
+[functions]
+  directory = "netlify/functions"
