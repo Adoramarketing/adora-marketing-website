@@ -37,12 +37,14 @@
 </div>
 <div class="contact-form-panel">
 <form class="inquiry-form">
+<input type="text" name="companyWebsite" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-row"><label>First name <span>*</span><input name="first-name" autocomplete="given-name" required></label><label>Last name <span>*</span><input name="last-name" autocomplete="family-name" required></label></div>
 <div class="form-row"><label>Company name<input name="company" autocomplete="organization"></label><label>Email <span>*</span><input type="email" name="email" autocomplete="email" required></label></div>
 <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
 <label>How can we help? <span>*</span><textarea name="message" rows="5" required placeholder="Tell us a little about your business, goals, or project."></textarea></label>
-<p class="form-note">* Required fields. This form is a design preview and is not connected to an inbox yet.</p>
-<button class="button button-dark" type="button" disabled>Form connection pending</button>
+<p class="form-note">* Required fields. Submitting sends your inquiry to our team. It does not subscribe you to marketing emails.</p>
+<button class="button button-dark" type="submit">Send inquiry <span>↗</span></button>
+<p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
 </form>
 </div>
 </section>
@@ -63,4 +65,5 @@
   </span>
 </div><small>SWFL · Marketing · Branding · AI Solutions. © 2026 Adora Marketing.</small></footer>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/forms.js" defer></script>
 </body></html>
