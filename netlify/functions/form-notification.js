@@ -5,6 +5,8 @@ const ALLOWED_ORIGINS = new Set([
   'https://adoramktg.com',
   'https://www.adoramktg.com'
 ]);
+const SUBSCRIBER_LIST_ID = 3;
+
 const CONSULTATION_TIMES = new Set([
   '9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM',
   '2:00 PM', '3:00 PM', '4:00 PM'
@@ -48,7 +50,9 @@ function makeEmail(formType, data) {
     ['Name', fullName],
     ['Company', data.company || 'Not provided'],
     ['Email', data.email],
-    ['Phone', data.phone || 'Not provided'],
+    ['Phone', data.phone],
+    ['Marketing email consent', data.marketingConsent ? 'Yes — explicitly checked' : 'No — not selected'],
+    ['Brevo marketing list result', data.marketingStatus || 'Not subscribed'],
     ...(isConsultation ? [
       ['Topic', data.topic],
       ['Preferred date', data.date],
@@ -61,9 +65,9 @@ function makeEmail(formType, data) {
     '',
     ...rows.map(([label, value]) => `${label}:\n${value}`),
     '',
-    'This is an inquiry notification only. No meeting has been booked. Marketing emails are sent only when the visitor explicitly opts in.'
+    `This is an inquiry notification only. No meeting has been booked. Marketing consent: ${data.marketingConsent ? 'yes' : 'no'}. Brevo list result: ${data.marketingStatus || 'not subscribed'}.`
   ].join('\n\n');
-  const htmlContent = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#3d3029;line-height:1.6"><h2>New ${isConsultation ? 'consultation request' : 'website inquiry'}</h2><table cellpadding="7" cellspacing="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left" valign="top">${escapeHtml(label)}</th><td>${escapeHtml(value).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="font-size:12px;color:#75675d">Inquiry notification only. No meeting has been booked. Marketing emails are sent only when the visitor explicitly opts in.</p></body></html>`;
+  const htmlContent = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#3d3029;line-height:1.6"><h2>New ${isConsultation ? 'consultation request' : 'website inquiry'}</h2><table cellpadding="7" cellspacing="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left" valign="top">${escapeHtml(label)}</th><td>${escapeHtml(value).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="font-size:12px;color:#75675d">Inquiry notification only. No meeting has been booked. Marketing subscription status is shown above.</p></body></html>`;
   return { textContent, htmlContent, fullName };
 }
 
@@ -103,15 +107,17 @@ exports.handler = async (event) => {
     company: clean(payload.company, 120),
     email: clean(payload.email, 254),
     phone: clean(payload.phone, 50),
+    marketingConsent: payload.marketingConsent === true,
     message: clean(payload.message, 3000),
     topic: clean(payload.topic, 120),
     date: clean(payload.date, 10),
     time: clean(payload.time, 20)
   };
 
-  if (!data.firstName || !data.lastName || !validEmail(data.email) || !data.phone) {
-    return response(400, { message: 'Please provide your first name, last name, phone number, and a valid email address.' });
+  if (!data.firstName || !data.lastName || !validEmail(data.email)) {
+    return response(400, { message: 'Please provide your first name, last name, and a valid email address.' });
   }
+  if (!data.phone) return response(400, { message: 'Please provide your phone number.' });
   if (formType === 'contact' && !data.message) return response(400, { message: 'Please add a message before submitting.' });
   if (formType === 'consultation') {
     if (!data.topic || !validConsultationDate(data.date) || !CONSULTATION_TIMES.has(data.time)) {
@@ -119,42 +125,79 @@ exports.handler = async (event) => {
     }
   }
 
-  const email = makeEmail(formType, data);
-  const subject = formType === 'consultation'
-    ? `Website consultation request — ${email.fullName}`
-    : `New website inquiry — ${email.fullName}`;
-
   try {
-    // Create/update the Brevo contact. Add to the marketing list only when the
-    // visitor actively checks the optional consent box. Never clear suppression flags.
+    // Save/update the CRM contact. Marketing list membership is handled only
+    // when the visitor explicitly checked the optional consent box.
     const contactAttributes = {
       FIRSTNAME: data.firstName,
       LASTNAME: data.lastName
     };
-    // Brevo's SMS attribute expects international E.164 format. Do not guess
-    // country codes or store an unvalidated phone number in that field.
+    // Brevo's SMS attribute requires an international number. Never guess a
+    // country code; the required phone is retained in the inquiry notification.
     if (/^\+[1-9]\d{7,14}$/.test(data.phone)) contactAttributes.SMS = data.phone;
 
-    const contactResponse = await fetch('https://api.brevo.com/v3/contacts', {
-      method: 'POST',
-      headers: {
-        accept: 'application/json',
-        'api-key': apiKey,
-        'content-type': 'application/json'
-      },
-      body: JSON.stringify({
+    const headers = {
+      accept: 'application/json',
+      'api-key': apiKey,
+      'content-type': 'application/json'
+    };
+    const contactLookup = await fetch(
+      `https://api.brevo.com/v3/contacts/${encodeURIComponent(data.email)}`,
+      { method: 'GET', headers }
+    );
+
+    let contactResponse;
+    let marketingStatus = 'not subscribed';
+
+    if (contactLookup.status === 404) {
+      const createBody = {
         email: data.email,
         attributes: contactAttributes,
-        ...(payload.marketingConsent === true ? { listIds: [3] } : {}),
-        updateEnabled: true
-      })
-    });
+        updateEnabled: false
+      };
+      if (data.marketingConsent) {
+        createBody.listIds = [SUBSCRIBER_LIST_ID];
+        marketingStatus = 'added to Adora Marketing Subscribers';
+      }
+      contactResponse = await fetch('https://api.brevo.com/v3/contacts', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(createBody)
+      });
+    } else if (contactLookup.ok) {
+      const existing = await contactLookup.json();
+      const isEmailBlacklisted = existing.emailBlacklisted === true;
+      const wasUnsubscribedFromTargetList =
+        Array.isArray(existing.listUnsubscribed) &&
+        existing.listUnsubscribed.includes(SUBSCRIBER_LIST_ID);
+
+      const updateBody = { attributes: contactAttributes };
+      if (data.marketingConsent && !isEmailBlacklisted && !wasUnsubscribedFromTargetList) {
+        updateBody.listIds = [SUBSCRIBER_LIST_ID];
+        marketingStatus = 'added to Adora Marketing Subscribers';
+      } else if (data.marketingConsent && (isEmailBlacklisted || wasUnsubscribedFromTargetList)) {
+        marketingStatus = 'not added because an existing Brevo email preference blocks subscription';
+      }
+      contactResponse = await fetch(
+        `https://api.brevo.com/v3/contacts/${encodeURIComponent(data.email)}`,
+        { method: 'PUT', headers, body: JSON.stringify(updateBody) }
+      );
+    } else {
+      console.error('Brevo contact lookup failed with status:', contactLookup.status);
+      return response(502, { message: 'We could not verify your contact preferences just now. Please try again or email hello@adoramktg.com.' });
+    }
 
     if (!contactResponse.ok) {
       // Do not log submitted personal information or expose Brevo/API details to visitors.
       console.error('Brevo contact create/update request failed with status:', contactResponse.status);
       return response(502, { message: 'We could not save your contact details just now. Please try again or email hello@adoramktg.com.' });
     }
+
+    data.marketingStatus = marketingStatus;
+    const email = makeEmail(formType, data);
+    const subject = formType === 'consultation'
+      ? `Website consultation request — ${email.fullName}`
+      : `New website inquiry — ${email.fullName}`;
 
     const brevoResponse = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',

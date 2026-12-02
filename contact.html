@@ -42,8 +42,10 @@
 <div class="form-row"><label>Company name<input name="company" autocomplete="organization"></label><label>Email <span>*</span><input type="email" name="email" autocomplete="email" required></label></div>
 <label>Phone <span>*</span><input type="tel" name="phone" autocomplete="tel" required></label>
 <label>How can we help? <span>*</span><textarea name="message" rows="5" required placeholder="Tell us a little about your business, goals, or project."></textarea></label>
-<p class="form-note">* Required fields. Submitting sends your inquiry to our team. Marketing emails are optional.</p>
-<label class="marketing-consent"><input type="checkbox" name="marketingConsent" value="yes"><span>I would like to receive occasional marketing emails, updates, and news from Adora Marketing. I understand I can unsubscribe at any time.</span></label>
+<div class="marketing-consent">
+<label class="consent-label"><input type="checkbox" name="marketingConsent" value="yes"><span>I would like to receive occasional marketing emails, updates, and news from Adora Marketing. I understand that I can unsubscribe at any time.</span></label>
+</div>
+<p class="form-note">* Required fields. Submitting sends your inquiry to our team. Marketing emails are optional and are sent only if you check the box above.</p>
 <button class="button button-dark" type="submit">Send inquiry <span>↗</span></button>
 <p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
 </form>

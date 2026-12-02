@@ -27,9 +27,8 @@
 .form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 .consultation-form button[disabled]{opacity:.6;cursor:wait}
 
-
-/* v2.2: compact optional marketing consent */
-.consultation-form label.marketing-consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin:4px 0 18px;font-size:9px;line-height:1.7;letter-spacing:0;text-transform:none;font-weight:400;color:#806c5b}
-.consultation-form .marketing-consent input{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0;padding:0;accent-color:#583a2e}
-.consultation-form .marketing-consent span{display:block}
-
+/* v2.2: optional marketing consent, styled to match the consultation form */
+.consultation-form .marketing-consent{margin:2px 0 18px}
+.consultation-form .consent-label{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:9px;line-height:1.7;letter-spacing:.01em;text-transform:none;font-weight:400;color:#806c5b}
+.consultation-form .consent-label input[type="checkbox"]{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0;padding:0;accent-color:#583a2e}
+.consultation-form .consent-label span{display:block;color:inherit}

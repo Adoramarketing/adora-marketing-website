@@ -32,12 +32,9 @@
 .form-feedback{font-size:11px;line-height:1.7;margin:14px 0 0;color:#583a2e}
 .inquiry-form button[disabled],.consultation-form button[disabled]{opacity:.6;cursor:wait}
 
-
-/* v2.2: consistent paired field baselines and compact optional marketing consent */
+/* v2.2: optional marketing consent and consistent form-row field alignment */
 .inquiry-form .form-row{align-items:end}
-.inquiry-form .form-row>label{min-width:0;width:100%}
-.inquiry-form input,.inquiry-form textarea{box-sizing:border-box;display:block}
-.inquiry-form label.marketing-consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px;width:100%;font-size:9px;line-height:1.7;letter-spacing:0;text-transform:none;font-weight:400;color:#806f61}
-.inquiry-form .marketing-consent input{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0;accent-color:#583a2e}
-.inquiry-form .marketing-consent span{display:block}
-
+.inquiry-form .marketing-consent{margin-top:-6px}
+.inquiry-form .consent-label{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:9px;line-height:1.7;letter-spacing:.01em;text-transform:none;font-weight:400;color:#806f61}
+.inquiry-form .consent-label input[type="checkbox"]{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0;accent-color:#583a2e}
+.inquiry-form .consent-label span{color:inherit;display:block}
