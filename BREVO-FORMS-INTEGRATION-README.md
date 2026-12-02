@@ -14,7 +14,7 @@ This is the same integration code as v2.0 with corrected authentication and appr
 - **DKIM 2 CNAME: MATCH (user-provided screenshot).**
 - **DMARC TXT: MATCH (user-provided screenshot).**
 - **Branding status: Not branded.** This is a separate optional branding setting and is not represented as an authentication failure.
-- **Sender identity verification: NOT VERIFIED by the screenshots available.** Confirm in Brevo that `hello@adoramktg.com` is an active/verified sender before live email delivery testing.
+- **Sender identity verification: PASS (user-confirmed Brevo dashboard status, December 2, 2026).** The user confirmed that `hello@adoramktg.com` is a verified sender in Brevo.
 
 ## Partner approval record
 - **v2.0:** Both partners expressed approval in chat; this is recorded as reported approval of v2.0 only.
@@ -41,13 +41,13 @@ This is the same integration code as v2.0 with corrected authentication and appr
 
 ## Netlify environment variable
 
-In the Netlify site environment variables, confirm that the variable is named exactly `BREVO_API_KEY`. The user previously reported adding it to Netlify; its current presence and availability to the Functions runtime have **not been independently verified**. Keep the value private. Do not add it to HTML, JavaScript, GitHub, this README, or any ZIP. After an approved code update, Netlify must build a new deploy for the function to receive the environment variable.
+In the Netlify site environment variables, the variable is named exactly `BREVO_API_KEY`. **Functions scope: PASS (user-provided Netlify settings screenshot, December 2, 2026).** Builds, Functions, and Runtime scopes were checked. The Versions-specific value field was left empty to retain the existing value. The successful Deploy Preview submissions and notification deliveries provide runtime evidence that the function could access the required credential in that preview context. Keep the value private. Do not add it to HTML, JavaScript, GitHub, this README, or any ZIP. A separate production deployment and production-context verification remain pending.
 
 ## Before upload / activation gates
 
 1. **Exact-version approval:** obtain separate explicit approval from Franchesca and Bianca for this exact v2.1 ZIP. Prior reported approval of v2.0 does not approve v2.1.
-2. **Sender:** verify `hello@adoramktg.com` is an active, verified sender in Brevo. Domain authentication alone does not prove sender identity status.
-3. **Netlify secret:** verify `BREVO_API_KEY` exists in the correct Netlify site and is available to Functions in the relevant deploy context. Never share the key in chat.
+2. **Sender:** `hello@adoramktg.com` was confirmed by the user as a verified Brevo sender on December 2, 2026.
+3. **Netlify secret:** `BREVO_API_KEY` was confirmed in the correct Netlify site with Functions scope checked. The Deploy Preview end-to-end tests also succeeded. Never share the key in chat; production-context verification remains pending until production deployment.
 4. **GitHub patch review:** upload only the files listed below, preserving their repository-relative paths. Inspect the diff and ensure no unrelated files are deleted or overwritten.
 5. **Preview only:** use a separate branch and Netlify deploy preview. Do not merge to production, connect/change DNS, or activate live forms until authorized QA is complete.
 6. **Human release control:** even after both partners approve the exact version and QA passes, only a partner may personally merge, deploy, publish, or release it. AI does not perform those actions.
@@ -69,13 +69,16 @@ In the Netlify site environment variables, confirm that the variable is named ex
 
 - **PASS:** JavaScript syntax checks completed locally for `assets/js/main.js`, `assets/js/forms.js`, and `netlify/functions/form-notification.js`.
 - **PASS (evidence-limited):** Brevo domain authentication status, DNS code, DKIM 1, DKIM 2, and DMARC showed matching/authenticated in user-provided screenshots on December 1, 2026.
-- **NOT VERIFIED:** Active/verified sender status for `hello@adoramktg.com`.
-- **NOT VERIFIED:** Current Netlify environment variable presence/availability.
-- **NOT VERIFIED:** Brevo contact creation/update behavior against Adora's live account and configured attributes.
-- **NOT VERIFIED:** Live Netlify Function runtime, Brevo API authentication, inbox delivery, and browser end-to-end behavior. No live email was sent during preparation.
-- **NOT VERIFIED:** Production/staging deployment status after this patch.
+- **PASS (user-confirmed):** `hello@adoramktg.com` is an active/verified Brevo sender.
+- **PASS (screenshot-confirmed):** `BREVO_API_KEY` exists in the Adora Netlify project; Builds, Functions, and Runtime scopes are checked. The Versions-specific value was left empty to retain the existing value.
+- **PASS (Deploy Preview end-to-end):** Contact form submission returned the success confirmation and its notification email was received at `hello@adoramktg.com`.
+- **PASS (Deploy Preview end-to-end):** Consultation form submission returned the request-only confirmation and its notification email was received at `hello@adoramktg.com`.
+- **NOT VERIFIED independently:** Both submitted test contacts' presence and saved attributes in the Brevo contact list. The implementation's contact-create/update code path is present, but the two records have not yet been independently inspected in Brevo.
+- **NOT VERIFIED:** Production Netlify Function runtime, production-context secret availability, live-site form behavior, and production inbox delivery. The successful tests were performed in the Deploy Preview only.
+- **NOT VERIFIED:** Production deployment status after this patch; production has not been updated.
 - **NEEDS REVIEW:** Honeypot and same-origin checks are basic abuse controls, not complete rate-limiting or CAPTCHA. Consider privacy-reviewed anti-abuse protection before broad public launch.
-- **BLOCKER:** Exact v2.1 approval by both partners and sender verification before live delivery testing.
+- **PENDING:** Independent verification that both test contacts appear in Brevo with the expected attributes and no unintended marketing subscription/list membership.
+- **BLOCKER:** Exact-version approval by both partners is required before production release. Production testing must follow partner-authorized release; preview test results do not constitute production approval.
 
 ## Files in this incremental patch
 
@@ -95,10 +98,12 @@ The patch ZIP also contains this README. Shared stylesheets, images, and unrelat
 ### Version 2.1 — December 1, 2026
 - Corrected the documentation to reflect the user-provided Brevo dashboard evidence showing `adoramktg.com` as **Authenticated** and the Brevo TXT, both DKIM records, and DMARC as matching.
 - Clarified that the separate Brevo branding status is not the domain-authentication status.
-- Added a distinct check for the sender address `hello@adoramktg.com`; its active/verified status remains unverified from available evidence.
+- Recorded user confirmation that `hello@adoramktg.com` is a verified Brevo sender.
+- Recorded the Netlify screenshot confirming `BREVO_API_KEY` exists and has Builds, Functions, and Runtime scopes checked; the Versions-specific value was left empty to retain the current value.
+- Recorded successful Deploy Preview end-to-end tests for both Contact and Consultation forms, including receipt of both notification emails at `hello@adoramktg.com`.
+- Distinguished successful preview execution from pending independent inspection of the resulting Brevo contact records and from all production verification.
 - Corrected the approval record: reported v2.0 approvals do not constitute approval of v2.1.
-- Clarified the environment variable's reported-but-not-independently-verified state and the branch/preview-only review process.
-- No integration code changes from v2.0; no DNS, Netlify, GitHub, or live website changes were made.
+- No integration code changes from v2.0; no DNS, production, or live website changes were made by this documentation update.
 
 ### Version 2.0 — prior
 - Changed form processing to create or update a Brevo contact before sending the internal notification.
