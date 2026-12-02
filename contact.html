@@ -40,9 +40,10 @@
 <input type="text" name="companyWebsite" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-row"><label>First name <span>*</span><input name="first-name" autocomplete="given-name" required></label><label>Last name <span>*</span><input name="last-name" autocomplete="family-name" required></label></div>
 <div class="form-row"><label>Company name<input name="company" autocomplete="organization"></label><label>Email <span>*</span><input type="email" name="email" autocomplete="email" required></label></div>
-<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Phone <span>*</span><input type="tel" name="phone" autocomplete="tel" required></label>
 <label>How can we help? <span>*</span><textarea name="message" rows="5" required placeholder="Tell us a little about your business, goals, or project."></textarea></label>
-<p class="form-note">* Required fields. Submitting sends your inquiry to our team. It does not subscribe you to marketing emails.</p>
+<p class="form-note">* Required fields. Submitting sends your inquiry to our team. Marketing emails are optional.</p>
+<label class="marketing-consent"><input type="checkbox" name="marketingConsent" value="yes"><span>I would like to receive occasional marketing emails, updates, and news from Adora Marketing. I understand I can unsubscribe at any time.</span></label>
 <button class="button button-dark" type="submit">Send inquiry <span>↗</span></button>
 <p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
 </form>

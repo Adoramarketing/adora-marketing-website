@@ -61,9 +61,9 @@ function makeEmail(formType, data) {
     '',
     ...rows.map(([label, value]) => `${label}:\n${value}`),
     '',
-    'This is an inquiry notification only. No meeting has been booked and no marketing subscription has been created.'
+    'This is an inquiry notification only. No meeting has been booked. Marketing emails are sent only when the visitor explicitly opts in.'
   ].join('\n\n');
-  const htmlContent = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#3d3029;line-height:1.6"><h2>New ${isConsultation ? 'consultation request' : 'website inquiry'}</h2><table cellpadding="7" cellspacing="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left" valign="top">${escapeHtml(label)}</th><td>${escapeHtml(value).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="font-size:12px;color:#75675d">Inquiry notification only. No meeting has been booked and no marketing subscription has been created.</p></body></html>`;
+  const htmlContent = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#3d3029;line-height:1.6"><h2>New ${isConsultation ? 'consultation request' : 'website inquiry'}</h2><table cellpadding="7" cellspacing="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><th align="left" valign="top">${escapeHtml(label)}</th><td>${escapeHtml(value).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="font-size:12px;color:#75675d">Inquiry notification only. No meeting has been booked. Marketing emails are sent only when the visitor explicitly opts in.</p></body></html>`;
   return { textContent, htmlContent, fullName };
 }
 
@@ -109,8 +109,8 @@ exports.handler = async (event) => {
     time: clean(payload.time, 20)
   };
 
-  if (!data.firstName || !data.lastName || !validEmail(data.email)) {
-    return response(400, { message: 'Please provide your first name, last name, and a valid email address.' });
+  if (!data.firstName || !data.lastName || !validEmail(data.email) || !data.phone) {
+    return response(400, { message: 'Please provide your first name, last name, phone number, and a valid email address.' });
   }
   if (formType === 'contact' && !data.message) return response(400, { message: 'Please add a message before submitting.' });
   if (formType === 'consultation') {
@@ -125,9 +125,8 @@ exports.handler = async (event) => {
     : `New website inquiry — ${email.fullName}`;
 
   try {
-    // Create the Brevo contact or update the existing record with the same email.
-    // Intentionally omit listIds, emailBlacklisted, and SMS blacklisting fields:
-    // an inquiry is a CRM contact record, not marketing consent or a subscription.
+    // Create/update the Brevo contact. Add to the marketing list only when the
+    // visitor actively checks the optional consent box. Never clear suppression flags.
     const contactAttributes = {
       FIRSTNAME: data.firstName,
       LASTNAME: data.lastName
@@ -146,6 +145,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         email: data.email,
         attributes: contactAttributes,
+        ...(payload.marketingConsent === true ? { listIds: [3] } : {}),
         updateEnabled: true
       })
     });

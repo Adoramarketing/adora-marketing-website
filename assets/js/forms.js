@@ -21,6 +21,7 @@
       company: values.company || '',
       email: values.email || '',
       phone: values.phone || '',
+      marketingConsent: values.marketingConsent === 'yes',
       message: values.message || '',
       topic: values.topic || '',
       date: values.date || '',
