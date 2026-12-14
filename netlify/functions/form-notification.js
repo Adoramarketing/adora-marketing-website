@@ -164,24 +164,38 @@ exports.handler = async (event) => {
         headers,
         body: JSON.stringify(createBody)
       });
-    } else if (contactLookup.ok) {
-      const existing = await contactLookup.json();
-      const isEmailBlacklisted = existing.emailBlacklisted === true;
-      const wasUnsubscribedFromTargetList =
-        Array.isArray(existing.listUnsubscribed) &&
-        existing.listUnsubscribed.includes(SUBSCRIBER_LIST_ID);
+    
+} else if (contactLookup.ok) {
+  const existing = await contactLookup.json();
+  const isEmailBlacklisted = existing.emailBlacklisted === true;
+  const wasUnsubscribedFromTargetList =
+    Array.isArray(existing.listUnsubscribed) &&
+    existing.listUnsubscribed.includes(SUBSCRIBER_LIST_ID);
 
-      const updateBody = { attributes: contactAttributes };
-      if (data.marketingConsent && !isEmailBlacklisted && !wasUnsubscribedFromTargetList) {
-        updateBody.listIds = [SUBSCRIBER_LIST_ID];
-        marketingStatus = 'added to Adora Marketing Subscribers';
-      } else if (data.marketingConsent && (isEmailBlacklisted || wasUnsubscribedFromTargetList)) {
-        marketingStatus = 'not added because an existing Brevo email preference blocks subscription';
-      }
-      contactResponse = await fetch(
-        `https://api.brevo.com/v3/contacts/${encodeURIComponent(data.email)}`,
-        { method: 'PUT', headers, body: JSON.stringify(updateBody) }
-      );
+  const isAlreadyOnTargetList =
+    Array.isArray(existing.listIds) &&
+    existing.listIds.includes(SUBSCRIBER_LIST_ID);
+
+  const updateBody = { attributes: contactAttributes };
+
+  if (data.marketingConsent && !isEmailBlacklisted && !wasUnsubscribedFromTargetList) {
+    updateBody.listIds = [SUBSCRIBER_LIST_ID];
+    marketingStatus = isAlreadyOnTargetList
+      ? 'already subscribed; existing membership retained'
+      : 'added to Adora Marketing Subscribers';
+  } else if (data.marketingConsent && (isEmailBlacklisted || wasUnsubscribedFromTargetList)) {
+    marketingStatus = 'not added because an existing Brevo email preference blocks subscription';
+  } else {
+    marketingStatus = isAlreadyOnTargetList
+      ? 'already subscribed; no subscription change made because consent was not selected'
+      : 'not subscribed; no subscription change made because consent was not selected';
+  }
+
+  contactResponse = await fetch(
+    `https://api.brevo.com/v3/contacts/${encodeURIComponent(data.email)}`,
+    { method: 'PUT', headers, body: JSON.stringify(updateBody) }
+  );
+
     } else {
       console.error('Brevo contact lookup failed with status:', contactLookup.status);
       return response(502, { message: 'We could not verify your contact preferences just now. Please try again or email hello@adoramktg.com.' });
