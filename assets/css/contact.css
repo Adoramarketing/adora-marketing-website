@@ -38,3 +38,9 @@
 .inquiry-form .consent-label{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:9px;line-height:1.7;letter-spacing:.01em;text-transform:none;font-weight:400;color:#806f61}
 .inquiry-form .consent-label input[type="checkbox"]{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0;accent-color:#583a2e}
 .inquiry-form .consent-label span{color:inherit;display:block}
+
+/* Website refresh 1 — standalone field rows and consultation cross-link */
+.inquiry-form .form-single-row{width:100%;margin:0 0 20px}
+.inquiry-form .form-single-row label{display:block;width:100%}
+.inquiry-form .form-single-row input,.inquiry-form .form-single-row select,.inquiry-form .form-single-row textarea{width:100%}
+.inquiry-form .contact-consultation-link{margin-top:14px}
