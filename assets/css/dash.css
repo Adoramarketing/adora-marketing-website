@@ -236,3 +236,12 @@
 @media(max-width:700px){
   .dash-card-image{flex-basis:230px;height:230px}
 }
+
+/* Website refresh 1 — DASH hero portrait scale aligned with the other project pages */
+.dash-page:not(.line-page):not(.marianos-page) .dash-hero-visual{
+  width:100%;max-width:410px;height:auto;aspect-ratio:1545 / 2000;justify-self:end;
+}
+.dash-page:not(.line-page):not(.marianos-page) .dash-hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+@media(max-width:700px){
+  .dash-page:not(.line-page):not(.marianos-page) .dash-hero-visual{justify-self:start;max-width:100%;width:min(100%,390px);aspect-ratio:1545 / 2000}
+}

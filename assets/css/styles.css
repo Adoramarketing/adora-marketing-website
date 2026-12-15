@@ -44,3 +44,118 @@ button:focus-visible,a:focus-visible,.social-icon:focus-visible{outline:2px soli
 }
 @media(max-width:700px){.footer-social{grid-column:1;gap:11px}.social-icon{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.social-icon,.social-icon svg,.button,.nav a,.text-link,.footer-links a,main img{transition:none!important}}
+
+
+
+/* Website refresh 1 — December 2026: readability and editorial consistency */
+:root{--adora-sand:#D1C2B0;--adora-cream:#F4EDE4;--adora-espresso:#583A2E}
+body{font-size:16px}
+main p:not(.eyebrow):not(.dash-tags):not(.work-number):not(.work-services):not(.package-list-label):not(.package-price):not(.form-note):not(.form-notice):not(.form-feedback):not(.visual-caption):not(.portfolio-intro-note){font-size:clamp(15px,1.15vw,17px);line-height:1.75}
+em,i{font-style:normal!important}
+.nav a,.nav button{font-size:11px}
+.button,.text-link{font-size:12px}
+.eyebrow,.section-label,.work-number,.work-services,.dash-tags,.package-list-label{font-size:10px}
+footer,footer p,footer a,footer small{font-size:12px}
+
+/* Homepage hero: warm solid field with partner portrait */
+.hero{height:auto;min-height:660px;background:#D1C2B0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:70px 8%;gap:5%}
+.hero-photo{position:relative;inset:auto;grid-column:2;grid-row:1;height:min(540px,65vw);background:url('../images/team-photo.webp') center 35%/cover no-repeat;transform:none;animation:none;order:2}
+.hero-shade{display:none}
+.hero-content{grid-column:1;grid-row:1;color:#583A2E;padding:3% 0;max-width:650px}
+.hero h1{font-size:clamp(60px,7vw,100px);margin:20px 0}
+.hero-tag{font-size:14px;letter-spacing:.08em}
+.hero .button{color:#583A2E;border-color:#583A2E}
+.hero .button:hover{background:#583A2E;color:#F4EDE4}
+.hero-bottom{bottom:22px;color:#583A2E}
+.hero-bottom a{margin-left:auto}
+.home-flexible-cta{min-height:430px;padding:85px 9%;display:grid;place-items:center;text-align:center;color:#F4EDE4;background:linear-gradient(rgba(45,31,23,.36),rgba(45,31,23,.36)),url('../images/approach-palm-background.webp') center/cover no-repeat}
+.home-flexible-copy{max-width:780px;margin:auto}
+.home-flexible-copy h2,.services-flexible-centered h2,.portfolio-flexible-inner h2,.client-flexible-copy h2{font:400 clamp(44px,5.5vw,72px)/1.08 'Bodoni Moda',Georgia,serif;letter-spacing:-.035em;margin:18px 0}
+.home-flexible-copy .eyebrow{color:#F4EDE4}
+.home-flexible-copy p:not(.eyebrow){max-width:640px;margin:0 auto 25px}
+.home-flexible-copy .button{color:#F4EDE4}
+
+/* About page */
+.story-section .story-layout{display:block;max-width:850px;margin:45px auto 0;text-align:center}
+.story-section .story-title{display:none}
+.story-section .story-copy{max-width:850px;margin:auto}
+.about-cta{padding:90px 8%;min-height:440px}
+.about-cta-copy h2{font-size:clamp(48px,6vw,76px)}
+.about-cta .button{font-size:12px}
+
+/* Services page */
+.service-category-label{font-size:15px;font-weight:700;letter-spacing:.18em}
+.services-flexible-centered{text-align:center;max-width:780px;margin:auto}
+.services-flexible-centered .eyebrow{color:#927d69}
+.services-flexible-centered h2{color:#583A2E}
+.services-flexible-centered p:not(.eyebrow){max-width:620px;margin:0 auto 24px}
+.ongoing-role{font-size:12px!important;font-weight:700;letter-spacing:.12em;line-height:1.5}
+
+/* Portfolio */
+.portfolio-hero{min-height:480px}
+.portfolio-hero-copy h1{font-size:clamp(62px,8vw,104px)}
+.portfolio-flexible-cta{padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:8%;background:#E9DFD3}
+.portfolio-flexible-inner{max-width:650px}
+.portfolio-flexible-inner h2{color:#583A2E}
+.portfolio-flexible-inner p:not(.eyebrow){max-width:500px}
+.portfolio-flexible-image img{display:block;width:100%;height:330px;object-fit:cover}
+
+/* Contact form: each requested field gets its own row */
+.form-single-row{margin:0 0 20px}
+.inquiry-form .form-row{margin-bottom:20px}
+.contact-consultation-link{display:block;text-align:center;margin-top:16px;color:#583A2E;border-color:#583A2E}
+.contact-consultation-link:hover{background:#583A2E;color:#F4EDE4}
+.inquiry-form select{width:100%;min-height:48px;border:0;border-bottom:1px solid #b9a897;background:transparent;color:#583A2E;font:inherit;padding:12px 2px;outline-offset:4px}
+.inquiry-form .form-single-row label{display:block}
+
+/* Consultation hero: smaller image and typography; form follows immediately */
+.consultation-hero{min-height:520px;padding:70px 8%;gap:5%}
+.consultation-hero-image{left:54%;right:8%;top:8%;bottom:8%;background-position:center 24%}
+.consultation-hero:before{inset:0 48% 0 0}
+.consultation-hero-copy{width:44%;max-width:520px;margin-right:2%}
+.consultation-hero h1{font-size:clamp(44px,5.4vw,68px);line-height:1.08}
+.consultation-form-section{padding-top:85px}
+
+/* Project pages: compact organization overview, social links and shared CTA */
+.dash-hero{min-height:700px}
+.dash-hero-visual{max-width:620px}
+.dash-page .dash-overview{padding:60px 9% 65px}
+.dash-page .dash-overview-label{font-size:13px;font-weight:700}
+.dash-page .dash-overview-grid{display:block;padding-top:24px}
+.dash-page .dash-overview-copy{max-width:none;columns:2;column-gap:7%;padding:0}
+.dash-page .dash-overview-copy p{font-size:15px;line-height:1.7;break-inside:avoid;margin-bottom:10px}
+.dash-page .dash-overview-copy p:last-child{margin-bottom:0}
+.dash-page .dash-overview h2{display:none}
+.client-social-bar{padding:32px 9%;background:#F4EDE4;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.client-social-bar h2{font:700 13px 'Montserrat',sans-serif;letter-spacing:.15em;color:#583A2E;margin:0}
+.client-social-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.client-social-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #cbbcac;color:#583A2E;text-decoration:none;font-size:12px;transition:background .2s,color .2s}
+.client-social-links a:hover{background:#583A2E;color:#F4EDE4}
+.client-social-links a span{font-size:17px}
+.client-flexible-cta{padding:65px 8%;display:grid;grid-template-columns:1fr .8fr;gap:8%;align-items:center;background:#E9DFD3}
+.client-flexible-copy{max-width:620px}
+.client-flexible-copy h2{color:#583A2E}
+.client-flexible-image img{display:block;width:100%;height:300px;object-fit:cover}
+
+/* Responsive adjustments */
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;min-height:0;padding:65px 7% 85px;gap:25px}
+ .hero-photo{grid-column:1;grid-row:1;height:clamp(280px,65vw,440px);order:0}
+ .hero-content{grid-column:1;grid-row:2;padding:0}
+ .hero-bottom{bottom:18px;left:7%;right:7%}
+ .portfolio-flexible-cta,.client-flexible-cta{grid-template-columns:1fr;padding:55px 7%;gap:28px}
+ .portfolio-flexible-image img,.client-flexible-image img{height:260px}
+ .client-social-bar{align-items:flex-start;flex-direction:column;padding:28px 7%}
+ .dash-page .dash-overview-copy{columns:1}
+ .consultation-hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:50px 7%;gap:25px}
+ .consultation-hero:before{inset:0}
+ .consultation-hero-copy{width:100%;max-width:none;margin:0}
+ .consultation-hero-image{position:relative;inset:auto;height:clamp(250px,65vw,400px);width:100%}
+}
+@media(max-width:600px){
+ main p:not(.eyebrow):not(.dash-tags):not(.work-number):not(.work-services){font-size:16px}
+ .home-flexible-cta{padding:65px 7%;min-height:380px}
+ .client-social-links{gap:8px}
+ .client-social-links a{padding:9px 10px}
+ .service-category-label{font-size:13px}
+}

@@ -35,3 +35,10 @@
 @media(max-width:900px){.story-layout{gap:6%}.partner-list{padding:0 6%}.partner-copy{padding:34px}.partner-card,.partner-card-reverse{grid-template-columns:.8fr 1.2fr}}
 @media(max-width:700px){.about-hero{min-height:620px;height:calc(86vh - 76px);display:flex;flex-direction:column;justify-content:center;padding-top:0}.about-hero-image{inset:0;background-position:58% center}.about-hero-shade{background:linear-gradient(90deg,rgba(244,237,228,.82),rgba(244,237,228,.32) 72%)}.about-hero-content{width:75%;max-width:none;padding:8%}.about-hero-content h1{font-size:76px;margin:22px 0}.about-hero-bottom{position:absolute;left:8%;right:8%;bottom:22px;padding:0;font-size:7px;gap:12px}.story-layout{grid-template-columns:1fr;gap:28px;margin-top:32px}.story-title h2,.partners-intro h2{font-size:58px}.partners-section{padding-bottom:70px}.partners-intro{padding-top:72px;padding-bottom:25px}.partner-list{padding:0 7%;gap:18px}.partner-card,.partner-card-reverse{grid-template-columns:1fr}.partner-card-reverse .partner-image{order:0}.partner-image{min-height:0;height:390px}.partner-copy{padding:28px}.partner-copy p:not(.eyebrow){font-size:11px}.about-cta{min-height:570px}.about-cta-copy{margin:0 8%;padding:65px 0}.about-cta-copy h2{font-size:60px}}
 @media(prefers-reduced-motion:reduce){.partner-image img,.about-hero-image{transition:none;animation:none}}
+
+/* Website refresh 1 — centered About narrative and simplified CTA */
+.story-section .story-layout{display:block;max-width:900px;margin:42px auto 0;text-align:center}
+.story-section .story-title{display:none}
+.story-section .story-copy{max-width:850px;margin:0 auto}
+.story-section .story-copy p{font-size:17px;line-height:1.8}
+.about-cta-copy .eyebrow{display:none}

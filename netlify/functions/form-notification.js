@@ -51,6 +51,7 @@ function makeEmail(formType, data) {
     ['Company', data.company || 'Not provided'],
     ['Email', data.email],
     ['Phone', data.phone],
+    ...(data.preferredContact ? [['Preferred contact method', data.preferredContact]] : []),
     ['Marketing email consent', data.marketingConsent ? 'Yes — explicitly checked' : 'No — not selected'],
     ['Brevo marketing list result', data.marketingStatus || 'Not subscribed'],
     ...(isConsultation ? [
@@ -107,6 +108,7 @@ exports.handler = async (event) => {
     company: clean(payload.company, 120),
     email: clean(payload.email, 254),
     phone: clean(payload.phone, 50),
+    preferredContact: clean(payload.preferredContact, 20),
     marketingConsent: payload.marketingConsent === true,
     message: clean(payload.message, 3000),
     topic: clean(payload.topic, 120),
@@ -118,6 +120,7 @@ exports.handler = async (event) => {
     return response(400, { message: 'Please provide your first name, last name, and a valid email address.' });
   }
   if (!data.phone) return response(400, { message: 'Please provide your phone number.' });
+  if (formType === 'contact' && !['Email', 'Phone'].includes(data.preferredContact)) return response(400, { message: 'Please choose whether you prefer email or phone contact.' });
   if (formType === 'contact' && !data.message) return response(400, { message: 'Please add a message before submitting.' });
   if (formType === 'consultation') {
     if (!data.topic || !validConsultationDate(data.date) || !CONSULTATION_TIMES.has(data.time)) {
