@@ -8,7 +8,7 @@
 .approach-hero-photo{height:480px;overflow:hidden}
 .approach-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1s}
 .approach-hero-photo:hover img{transform:scale(1.04)}
-.approach-hero-foot{position:absolute;bottom:26px;left:7%;right:7%;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.2em;color:#e5d8cb}
+.approach-hero-foot{position:absolute;bottom:26px;left:7%;right:7%;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.2em;color:#e5d8cb}
 .approach-intro{padding-top:100px;padding-bottom:85px}
 .approach-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:end;margin-top:45px}
 .approach-intro h2,.process-top h2,.difference-copy h2{font:400 clamp(54px,7vw,90px)/1.02 'Bodoni Moda',Georgia,serif;letter-spacing:-.04em;color:#583a2e;margin:0}
@@ -22,7 +22,7 @@
 .step-number{font:400 28px 'Bodoni Moda',Georgia,serif;color:#a8957f;padding-top:6px}
 .step-copy h3{font:400 clamp(43px,5vw,65px)/1.02 'Bodoni Moda',Georgia,serif;color:#583a2e;margin:0 0 24px;letter-spacing:-.03em}
 .step-copy h3 em{color:#a8957f}
-.step-kicker,.detail-label{font-size:8px;letter-spacing:.19em;font-weight:600;color:#8e7b68;text-transform:uppercase}
+.step-kicker,.detail-label{font-size:9px;letter-spacing:.19em;font-weight:600;color:#8e7b68;text-transform:uppercase}
 .step-copy>p:not(.step-kicker){font-size:12px;line-height:2;max-width:450px;margin:17px 0 0}
 .step-detail{padding-top:8px}
 .step-detail ul{list-style:none;margin:18px 0 26px;padding:0}
@@ -52,7 +52,7 @@
 .approach-closing-copy h2 em{color:#d1c1b1}
 .approach-closing-copy>p:not(.eyebrow){max-width:420px;font-size:13px;line-height:1.9;margin:0 0 28px}
 @media(max-width:900px){.approach-hero{gap:4%;padding-left:5%;padding-right:5%}.approach-hero-photo{height:410px}.process-step{gap:7%}.difference-section{gap:6%}.difference-image{height:500px}}
-@media(max-width:700px){.approach-hero{grid-template-columns:1fr;padding:55px 8% 75px;gap:28px}.approach-hero-copy{padding:0}.approach-hero h1{font-size:64px}.approach-hero-photo{height:320px}.approach-hero-foot{left:8%;right:8%;font-size:7px;gap:14px}.approach-intro{padding-top:75px;padding-bottom:65px}.approach-intro-grid{grid-template-columns:1fr;gap:22px;margin-top:32px}.approach-intro h2,.process-top h2,.difference-copy h2{font-size:58px}.process-step{grid-template-columns:1fr;gap:28px;padding-top:42px;padding-bottom:48px}.step-main{grid-template-columns:42px 1fr;gap:13px}.step-number{font-size:23px}.step-copy h3{font-size:48px}.step-detail{padding-left:55px}.difference-section{grid-template-columns:1fr;gap:32px}.difference-image{height:360px}.approach-closing{min-height:550px}.approach-closing-copy{padding:70px 8%}.approach-closing-copy h2{font-size:58px}}
+@media(max-width:700px){.approach-hero{grid-template-columns:1fr;padding:55px 8% 75px;gap:28px}.approach-hero-copy{padding:0}.approach-hero h1{font-size:64px}.approach-hero-photo{height:320px}.approach-hero-foot{left:8%;right:8%;font-size:8px;gap:14px}.approach-intro{padding-top:75px;padding-bottom:65px}.approach-intro-grid{grid-template-columns:1fr;gap:22px;margin-top:32px}.approach-intro h2,.process-top h2,.difference-copy h2{font-size:58px}.process-step{grid-template-columns:1fr;gap:28px;padding-top:42px;padding-bottom:48px}.step-main{grid-template-columns:42px 1fr;gap:13px}.step-number{font-size:23px}.step-copy h3{font-size:48px}.step-detail{padding-left:55px}.difference-section{grid-template-columns:1fr;gap:32px}.difference-image{height:360px}.approach-closing{min-height:550px}.approach-closing-copy{padding:70px 8%}.approach-closing-copy h2{font-size:58px}}
 @media(prefers-reduced-motion:reduce){.approach-hero-photo img,.difference-image img,.approach-closing-photo{transition:none}}
 
 /* Unified Our Approach + process backdrop, using the supplied palm-shadow photograph */
@@ -233,4 +233,19 @@
     padding-top:72px;
     background:#d1c2af;
   }
+}
+
+
+/* Update 2 — keep the closing consultation headline to the requested two lines */
+.approach-closing-copy{
+  max-width:980px;
+  width:100%;
+}
+.approach-closing-copy h2{
+  font-size:clamp(46px,5.8vw,76px);
+  max-width:100%;
+}
+@media(max-width:700px){
+  .approach-closing-copy{padding-left:7%;padding-right:7%}
+  .approach-closing-copy h2{font-size:clamp(40px,10vw,54px)}
 }
