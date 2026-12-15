@@ -270,3 +270,35 @@
     aspect-ratio:1358 / 978;
   }
 }
+
+
+/* Update 2 correction 2 — force the DASH source photo to render at its natural ratio.
+   !important prevents earlier portrait rules from restoring a fixed-height crop. */
+.dash-page .dash-hero .dash-hero-visual{
+  display:block !important;
+  width:100% !important;
+  max-width:540px !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  overflow:visible !important;
+  justify-self:end;
+  background:transparent !important;
+}
+.dash-page .dash-hero .dash-hero-visual img{
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  object-fit:unset !important;
+  object-position:initial !important;
+}
+@media(max-width:700px){
+  .dash-page .dash-hero .dash-hero-visual{
+    width:100% !important;
+    max-width:540px !important;
+    justify-self:start;
+  }
+}

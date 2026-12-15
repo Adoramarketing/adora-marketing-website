@@ -289,3 +289,17 @@
 @media(max-width:700px){
   .approach-process-backdrop::before{opacity:.14}
 }
+
+
+/* Update 2 correction 2 — reduce the approach background texture substantially. */
+.approach-process-backdrop::before{
+  opacity:.07 !important;
+}
+@media(max-width:700px){
+  .approach-process-backdrop::before{
+    opacity:.05 !important;
+  }
+}
+.approach-process-backdrop .process-step{
+  background:rgba(248,244,238,.97) !important;
+}
