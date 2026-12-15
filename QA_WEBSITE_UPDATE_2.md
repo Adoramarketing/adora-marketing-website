@@ -33,3 +33,11 @@ The patch is not deployed and is not yet approved for release.
 - Website Development: applied page-level HTML links, shared CSS, background asset, and responsive heading changes.
 - Brand & Creative: preserved existing typography families, palette, section content, and button treatments while implementing requested visual adjustments.
 - QA: checked HTML parsing, local links, fragment targets, CSS asset paths, stylesheet parsing, and the replacement image path/integrity.
+
+
+## Preview review follow-up
+| Check | Status | Evidence / notes |
+|---|---|---|
+| DASH hero image framing | FIX APPLIED — RECHECK REQUIRED | The hero frame now uses the exact source image's 1358 × 978 aspect ratio and `object-fit: contain`; recheck desktop and mobile preview. |
+| Our Approach background strength | FIX APPLIED — RECHECK REQUIRED | Background texture is isolated on a pseudo-element at 18% opacity (14% mobile); process panels use 92% opaque warm-white fill. Recheck text contrast and responsive layout in preview. |
+| Fresh exact-version approvals | PENDING | Earlier Update 2 approvals do not apply automatically to this revised version. Both partners must approve the exact revised patch separately. |

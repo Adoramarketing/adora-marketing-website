@@ -20,3 +20,9 @@ This update is based on that ZIP, not an older website snapshot.
 - No forms, Brevo functions, Netlify configuration, API keys, or deployment settings were changed.
 - No domain, DNS, GitHub, Netlify, or live production settings were changed.
 - No content was intentionally removed.
+
+
+## Preview correction — visual review follow-up
+- Corrected the DASH hero image frame to match the supplied landscape photograph's native aspect ratio (1358 × 978) and display the full image without a forced portrait crop.
+- Reduced the Our Approach photographic background to a subtle 18% opacity layer (14% on mobile), restored dark high-contrast heading and body text, and increased process-panel opacity for readability.
+- This is a revision to Update 2 and requires a fresh preview review and fresh exact-version partner approvals before production release.
