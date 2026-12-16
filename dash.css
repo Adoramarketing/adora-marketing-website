@@ -292,7 +292,7 @@
   height:auto !important;
   max-height:none !important;
   aspect-ratio:auto !important;
-  object-fit:unset !important;
+  object-fit:contain !important;
   object-position:initial !important;
 }
 @media(max-width:700px){
