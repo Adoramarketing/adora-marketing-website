@@ -1,15 +1,8 @@
 (() => {
   const endpoint = '/.netlify/functions/form-notification';
 
-  const easternToday = () => {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).formatToParts(new Date());
-    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-    return `${values.year}-${values.month}-${values.day}`;
-  };
 
-  const sendForm = async (form, formType, feedback, button) => {
+  const sendForm = async (form, formType, feedback, button, onSuccess) => {
     feedback.textContent = '';
     if (!form.reportValidity()) return;
 
@@ -45,8 +38,7 @@
       if (!result.ok) throw new Error(body.message || 'We could not send your request. Please try again.');
       feedback.textContent = body.message || 'Thank you. Your request has been received.';
       form.reset();
-      const dateField = form.querySelector('input[type="date"]');
-      if (dateField) dateField.min = easternToday();
+      if (typeof onSuccess === 'function') onSuccess(values, body);
     } catch (error) {
       feedback.textContent = error.message || 'We could not send your request. Please try again or email hello@adoramktg.com.';
     } finally {
@@ -68,34 +60,61 @@
 
   const consultationForm = document.querySelector('#consultation-form');
   if (consultationForm) {
-    const dateField = consultationForm.querySelector('#consultation-date');
     const feedback = consultationForm.querySelector('[data-form-feedback]');
     const button = consultationForm.querySelector('button[type="submit"]');
-    if (dateField) {
-      dateField.min = easternToday();
-      const validDay = (value) => {
-        if (!value) return false;
-        const day = new Date(`${value}T12:00:00Z`).getUTCDay();
-        return ![0, 2, 6].includes(day) && value >= easternToday();
-      };
-      dateField.addEventListener('change', () => {
-        if (dateField.value && !validDay(dateField.value)) {
-          dateField.setCustomValidity('Please choose today or a future Monday or Wednesday through Friday.');
-          dateField.reportValidity();
-        } else {
-          dateField.setCustomValidity('');
-        }
-      });
-      consultationForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (!validDay(dateField.value)) {
-          dateField.setCustomValidity('Please choose today or a future Monday or Wednesday through Friday.');
-          dateField.reportValidity();
+
+    let calendlyInitialized = false;
+
+    const showCalendly = (values) => {
+      const section = document.querySelector('#calendly-booking');
+      const widget = document.querySelector('#calendly-inline-widget');
+      if (!section || !widget) return;
+
+      const fullName = [values.firstName, values.lastName].filter(Boolean).join(' ').trim();
+      const bookingUrl = new URL('https://calendly.com/hello-adoramktg/30min');
+      if (fullName) bookingUrl.searchParams.set('name', fullName);
+      if (values.email) bookingUrl.searchParams.set('email', values.email);
+
+      section.hidden = false;
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      const initialize = () => {
+        if (calendlyInitialized) return;
+        if (!window.Calendly || typeof window.Calendly.initInlineWidget !== 'function') {
+          feedback.textContent = 'Your details were received, but the booking calendar could not load. Please use the Calendly link directly: https://calendly.com/hello-adoramktg/30min';
           return;
         }
-        dateField.setCustomValidity('');
-        if (feedback && button) sendForm(consultationForm, 'consultation', feedback, button);
-      });
-    }
+        calendlyInitialized = true;
+        widget.innerHTML = '';
+        window.Calendly.initInlineWidget({
+          url: bookingUrl.toString(),
+          parentElement: widget
+        });
+      };
+
+      if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
+        initialize();
+      } else {
+        let loader = document.querySelector('script[data-calendly-loader]');
+        if (!loader) {
+          loader = document.createElement('script');
+          loader.src = 'https://assets.calendly.com/assets/external/widget.js';
+          loader.async = true;
+          loader.dataset.calendlyLoader = 'true';
+          document.body.appendChild(loader);
+        }
+        loader.addEventListener('load', initialize, { once: true });
+        loader.addEventListener('error', () => {
+          feedback.textContent = 'Your details were received, but the booking calendar could not load. Please use the Calendly link directly: https://calendly.com/hello-adoramktg/30min';
+        }, { once: true });
+      }
+    };
+
+    consultationForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (feedback && button) {
+        sendForm(consultationForm, 'consultation', feedback, button, showCalendly);
+      }
+    });
   }
 })();

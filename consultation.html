@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="assets/css/styles.css" rel="stylesheet"/><link href="assets/css/consultation.css" rel="stylesheet"/>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet"/>
 </head>
 <body>
 <header class="header">
@@ -32,22 +33,32 @@
 </section>
 
 <section class="consultation-form-section" id="schedule">
-<div class="consultation-form-heading"><p class="eyebrow">SCHEDULE A CONSULTATION</p><h2>Tell us a little<br/><em>about you.</em></h2><p>Share a few details and your preferred meeting time.</p></div>
+<div class="consultation-form-heading"><p class="eyebrow">SCHEDULE A CONSULTATION</p><h2>Tell us a little<br/><em>about you.</em></h2><p>Share a few details about your business and what you would like to discuss.</p></div>
 <form class="consultation-form" id="consultation-form">
 <input aria-hidden="true" autocomplete="off" class="form-honeypot" name="companyWebsite" tabindex="-1" type="text"/>
 <div class="form-row"><label>First name *<input autocomplete="given-name" name="firstName" required=""/></label><label>Last name *<input autocomplete="family-name" name="lastName" required=""/></label></div>
 <div class="form-row"><label>Company name<input autocomplete="organization" name="company"/></label><label>Email address *<input autocomplete="email" name="email" required="" type="email"/></label></div>
 <div class="form-row"><label>Phone number *<input autocomplete="tel" name="phone" required="" type="tel"/></label><label>What would you like to discuss? *<select name="topic" required=""><option disabled="" selected="" value="">Select a topic</option><option>Branding &amp; brand identity</option><option>Website design &amp; SEO</option><option>Social media &amp; content</option><option>Email marketing &amp; automations</option><option>Advertising &amp; growth</option><option>AI solutions &amp; marketing systems</option><option>Ongoing marketing support</option><option>Not sure yet — let's talk</option></select></label></div>
 <label class="form-full">A little about your business and goals<textarea name="message" placeholder="What are you working toward? What kind of support would help?" rows="5"></textarea></label>
-<div class="form-row schedule-fields"><label>Preferred date *<input id="consultation-date" name="date" required="" type="date"/><small>Monday or Wednesday–Friday only.</small></label><label>Preferred time *<select name="time" required=""><option disabled="" selected="" value="">Select a time (Eastern)</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option></select><small>Available time window: 9 AM–5 PM Eastern.</small></label></div>
+
 <div class="marketing-consent">
 <label class="consent-label"><input name="marketingConsent" type="checkbox" value="yes"/><span>I would like to receive occasional marketing emails, updates, and news from Adora Marketing. I understand that I can unsubscribe at any time.</span></label>
 </div>
-<p class="form-notice">Submitting sends a consultation request to our team. Your preferred time is a request, not a confirmed booking. We will follow up to confirm availability. Marketing emails are optional and are sent only if you check the box above.</p>
-<button class="button button-dark" type="submit">Review consultation request <span>↗</span></button>
+<p class="form-notice">After you submit your details, the available 30-minute consultation times will appear below. Your meeting is booked only when Calendly confirms it. Marketing emails are optional and are sent only if you check the box above.</p>
+<button class="button button-dark" type="submit">Continue to booking <span>↓</span></button>
 <p aria-live="polite" class="form-feedback" data-form-feedback="" id="form-feedback" role="status"></p>
 </form>
 </section>
+
+<section class="calendly-booking-section" id="calendly-booking" hidden aria-live="polite">
+  <div class="calendly-booking-heading">
+    <p class="eyebrow">CHOOSE A TIME THAT WORKS FOR YOU</p>
+    <h2>Let's get <em>something started.</em></h2>
+    <p>Your details have been received. Choose an available 30-minute time below to confirm your meeting.</p>
+  </div>
+  <div class="calendly-inline-widget" id="calendly-inline-widget" style="min-width:320px;height:760px;"></div>
+</section>
+
 </main>
 <footer class="footer"><img alt="Adora Marketing" src="assets/images/logo-transparent.webp"/><p>Your Marketing Team.<br/>Your Brand. Your Marketing. Your Choice.</p><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="approach.html">Our Approach</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a><a href="consultation.html">Consultation</a></div><div aria-label="Adora Marketing social media" class="footer-social">
 <span aria-label="Instagram" class="social-icon" role="img" title="Instagram">
@@ -61,4 +72,5 @@
 </span>
 </div><small>SWFL · Marketing · Branding · AI Solutions. © 2026 Adora Marketing.</small></footer>
 <script src="assets/js/main.js"></script>
-<script defer="" src="assets/js/forms.js"></script></body></html>
+<script defer="" src="assets/js/forms.js"></script>
+</body></html>

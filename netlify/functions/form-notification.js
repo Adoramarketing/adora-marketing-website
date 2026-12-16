@@ -7,11 +7,6 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 const SUBSCRIBER_LIST_ID = 3;
 
-const CONSULTATION_TIMES = new Set([
-  '9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM',
-  '2:00 PM', '3:00 PM', '4:00 PM'
-]);
-
 const response = (statusCode, payload) => ({
   statusCode,
   headers: {
@@ -31,17 +26,6 @@ const escapeHtml = (value) => clean(value).replace(/[&<>"']/g, (char) => ({
 
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
 
-function validConsultationDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T12:00:00Z`);
-  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return false;
-  // Monday, Wednesday, Thursday and Friday only. Sunday=0, Tuesday=2, Saturday=6.
-  if ([0, 2, 6].includes(date.getUTCDay())) return false;
-  const easternToday = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date());
-  return value >= easternToday;
-}
 
 function makeEmail(formType, data) {
   const isConsultation = formType === 'consultation';
@@ -55,9 +39,7 @@ function makeEmail(formType, data) {
     ['Marketing email consent', data.marketingConsent ? 'Yes — explicitly checked' : 'No — not selected'],
     ['Brevo marketing list result', data.marketingStatus || 'Not subscribed'],
     ...(isConsultation ? [
-      ['Topic', data.topic],
-      ['Preferred date', data.date],
-      ['Preferred time (Eastern)', data.time]
+      ['Topic', data.topic]
     ] : []),
     ['Message', data.message || 'Not provided']
   ];
@@ -122,10 +104,8 @@ exports.handler = async (event) => {
   if (!data.phone) return response(400, { message: 'Please provide your phone number.' });
   if (formType === 'contact' && !['Email', 'Phone'].includes(data.preferredContact)) return response(400, { message: 'Please choose whether you prefer email or phone contact.' });
   if (formType === 'contact' && !data.message) return response(400, { message: 'Please add a message before submitting.' });
-  if (formType === 'consultation') {
-    if (!data.topic || !validConsultationDate(data.date) || !CONSULTATION_TIMES.has(data.time)) {
-      return response(400, { message: 'Please choose a valid consultation topic, an eligible future weekday, and an available time.' });
-    }
+  if (formType === 'consultation' && !data.topic) {
+    return response(400, { message: 'Please choose a consultation topic.' });
   }
 
   try {
