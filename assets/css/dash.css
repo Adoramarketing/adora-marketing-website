@@ -6,7 +6,7 @@
 .dash-hero h1{font:400 clamp(60px,7vw,100px)/.99 'Bodoni Moda',Georgia,serif;letter-spacing:-.055em;color:#583a2e;margin:25px 0 27px}
 .dash-hero h1 em,.dash-overview h2 em,.dash-work-intro h2 em,.dash-work-copy h3 em,.dash-initiatives-heading h2 em,.dash-closing h2 em{color:#a8957f}
 .dash-lede{font-size:14px;line-height:2;max-width:470px;margin:0 0 27px;color:#3a3a3a}
-.dash-tags{font-size:8px;letter-spacing:.12em;line-height:2.1;color:#3a3a3a;border-top:1px solid #cbbcac;padding-top:17px;margin:0 0 24px}
+.dash-tags{font-size:10px;letter-spacing:.12em;line-height:2.1;color:#3a3a3a;border-top:1px solid #cbbcac;padding-top:17px;margin:0 0 24px}
 .dash-tags span{padding:0 5px;color:#3a3a3a}
 .dash-hero .text-link{color:#583a2e}
 .dash-hero-visual{height:510px;position:relative;overflow:hidden;background:#e6d8c8}
@@ -244,4 +244,22 @@
 .dash-page:not(.line-page):not(.marianos-page) .dash-hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
 @media(max-width:700px){
   .dash-page:not(.line-page):not(.marianos-page) .dash-hero-visual{justify-self:start;max-width:100%;width:min(100%,390px);aspect-ratio:1545 / 2000}
+}
+
+
+/* DASH portfolio photo — show the entire supplied image without cropping. */
+.dash-page .dash-hero .dash-hero-visual{
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  overflow:visible !important;
+  background:transparent !important;
+}
+.dash-page .dash-hero .dash-hero-visual img{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
 }

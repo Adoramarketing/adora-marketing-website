@@ -42,3 +42,43 @@
 .story-section .story-copy{max-width:850px;margin:0 auto}
 .story-section .story-copy p{font-size:17px;line-height:1.8}
 .about-cta-copy .eyebrow{display:none}
+
+
+/* About Us — move the Our Story text block left and align the copy to the left. */
+.story-section .story-layout{
+  display:block;
+  max-width:1260px;
+  margin:42px auto 0;
+  text-align:left;
+}
+.story-section .story-copy{
+  width:min(720px,100%);
+  max-width:720px;
+  margin:0 0 0 max(0px, calc(50% - 460px));
+  text-align:left;
+}
+.story-section .story-copy p{
+  text-align:left;
+}
+@media(max-width:900px){
+  .story-section .story-copy{
+    width:100%;
+    max-width:720px;
+    margin:0 auto;
+  }
+}
+@media(max-width:700px){
+  .story-section .story-layout{margin:32px auto 0;text-align:left}
+  .story-section .story-copy{margin:0 auto;text-align:left}
+  .story-section .story-copy p{text-align:left}
+}
+
+
+/* Shared founders profile: one joint photograph and one combined biography. */
+.shared-partner-card{grid-template-columns:1fr 1fr;min-height:0;align-items:stretch}
+.shared-partner-card .partner-image{min-height:0;height:100%;}
+.shared-partner-card .partner-image img{object-position:center center;}
+.shared-partner-card .partner-copy{padding:clamp(32px,5vw,76px);}
+.shared-partner-card .partner-copy p:not(.eyebrow){font-size:13px;line-height:2;max-width:620px;margin:0;}
+@media(max-width:900px){.shared-partner-card{grid-template-columns:1fr 1fr}.shared-partner-card .partner-image{min-height:360px}}
+@media(max-width:700px){.shared-partner-card{grid-template-columns:1fr}.shared-partner-card .partner-image{height:auto;min-height:0;aspect-ratio:4/3}.shared-partner-card .partner-copy{padding:30px}.shared-partner-card .partner-copy p:not(.eyebrow){font-size:12px}}

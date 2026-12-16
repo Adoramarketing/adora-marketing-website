@@ -44,7 +44,7 @@
 .ongoing-card-dark .eyebrow,.ongoing-card-dark .ongoing-role{color:#d1c1b1}
 .ongoing-card-dark h3,.ongoing-card-dark>p:not(.eyebrow):not(.ongoing-role){color:#f4ede4}
 .ongoing-card-dark .text-link{color:#f4ede4;border-color:#d1c1b1}
-.ongoing-note{font-size:10px;color:#8e7b68;margin:20px 0 0}
+.ongoing-note{font-size:11px;color:#8e7b68;margin:20px 0 0}
 .services-closing{min-height:570px;position:relative;display:flex;align-items:center;overflow:hidden;background:#8b7865}
 .services-closing-image{position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,19,15,.30),rgba(25,19,15,.05)),url('../images/services-arch-shadow.jpg') center 48%/cover;transition:transform 1.2s}
 .services-closing:hover .services-closing-image{transform:scale(1.035)}
@@ -60,10 +60,10 @@
 .package-intro{font-size:12px;line-height:1.9;max-width:420px;margin:0 0 16px}
 .package-price{display:flex;align-items:baseline;gap:7px;margin:0 0 22px;color:#8e7b68;font-size:11px}
 .package-price strong{font:500 32px/1 'Bodoni Moda',Georgia,serif;color:#583a2e}
-.package-price span{font-size:10px;letter-spacing:.04em}
+.package-price span{font-size:11px;letter-spacing:.04em}
 .package-list-label{font-size:8px;letter-spacing:.17em;color:#8e7b68;margin:0 0 10px}
 .package-list{list-style:none;padding:0;margin:0 0 22px;width:100%}
-.package-list li{position:relative;padding:7px 0 7px 18px;border-bottom:1px solid rgba(168,149,127,.28);font-size:10px;line-height:1.65}
+.package-list li{position:relative;padding:7px 0 7px 18px;border-bottom:1px solid rgba(168,149,127,.28);font-size:11px;line-height:1.65}
 .package-list li:before{content:'✓';position:absolute;left:0;top:7px;color:#a8957f}
 .package-terms{margin-bottom:25px}
 .ongoing-card .text-link{margin-top:auto}
@@ -72,7 +72,7 @@
 .ongoing-card-dark .package-list-label{color:#d1c1b1}
 .ongoing-card-dark .package-list li{border-color:rgba(244,237,228,.2);color:#f4ede4}
 .ongoing-card-dark .package-list li:before{color:#d1c1b1}
-@media(max-width:700px){.package-price strong{font-size:30px}.package-list li{font-size:10px}}
+@media(max-width:700px){.package-price strong{font-size:30px}.package-list li{font-size:11px}}
 
 /* Hero layout revision 04 — espresso panel with right-side brand image */
 .services-hero .eyebrow{color:#d8c7b8}
@@ -81,4 +81,48 @@
  .services-hero{min-height:560px;gap:4%;padding-left:5%;padding-right:5%}
  .services-hero-image{height:400px}
  .services-hero-content h1{font-size:clamp(68px,8vw,100px)}
+}
+
+
+/* Flexible by Design — centered full-width statement and CTA, matching reference. */
+.flexible-services{
+  display:block !important;
+  background:#e9dfd3;
+  text-align:center;
+  padding:110px 8% !important;
+}
+.flexible-services .services-flexible-centered{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.flexible-services .services-flexible-centered .eyebrow{
+  margin:0 0 30px;
+  text-align:center;
+}
+.flexible-services .services-flexible-centered h2{
+  max-width:1180px;
+  margin:0 auto 32px;
+  text-align:center;
+  font-size:clamp(54px,8vw,112px);
+  line-height:1.02;
+}
+.flexible-services .services-flexible-centered>p:not(.eyebrow){
+  max-width:980px;
+  margin:0 auto 42px;
+  font-size:clamp(16px,2.1vw,25px);
+  line-height:1.65;
+  text-align:center;
+}
+.flexible-services .services-flexible-centered .button{
+  margin:0 auto;
+}
+@media(max-width:700px){
+  .flexible-services{padding:78px 7% !important}
+  .flexible-services .services-flexible-centered h2{font-size:clamp(43px,11vw,64px);line-height:1.08}
+  .flexible-services .services-flexible-centered>p:not(.eyebrow){font-size:15px;line-height:1.8;margin-bottom:30px}
 }

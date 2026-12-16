@@ -20,8 +20,8 @@
 .consultation-form input,.consultation-form select,.consultation-form textarea{width:100%;border:0;border-bottom:1px solid #cbbcac;border-radius:0;background:transparent;padding:12px 2px;color:#3a3a3a;font:12px Montserrat,Arial,sans-serif;outline:none;letter-spacing:0;text-transform:none}
 .consultation-form input:focus,.consultation-form select:focus,.consultation-form textarea:focus{border-color:#583a2e;box-shadow:0 1px 0 #583a2e}
 .consultation-form textarea{resize:vertical;min-height:110px}.consultation-form select{appearance:auto}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:26px}.form-full{display:block;margin:0 0 27px}.schedule-fields{margin-top:28px}.consultation-form small{font-size:8px;letter-spacing:.02em;text-transform:none;color:#8e7b68;font-weight:400;line-height:1.6}
-.form-notice{font-size:10px;line-height:1.8;color:#806c5b;background:#eee5db;padding:13px 15px;margin:4px 0 22px}
-.consultation-form .button{cursor:pointer}.form-feedback{font-size:10px;line-height:1.7;margin:14px 0 0;color:#583a2e}
+.form-notice{font-size:11px;line-height:1.8;color:#806c5b;background:#eee5db;padding:13px 15px;margin:4px 0 22px}
+.consultation-form .button{cursor:pointer}.form-feedback{font-size:11px;line-height:1.7;margin:14px 0 0;color:#583a2e}
 @media(max-width:850px){.consultation-form-section{grid-template-columns:1fr;gap:38px}.consultation-form-heading{position:static}.consultation-intro{padding:80px 8%;gap:35px}}
 @media(max-width:700px){.consultation-hero{min-height:700px;padding:80px 8%;align-items:flex-start}.consultation-hero-image{inset:0 0 0 0;background-image:linear-gradient(180deg,rgba(35,24,18,.86) 0%,rgba(35,24,18,.72) 48%,rgba(35,24,18,.18) 100%),url('../images/team-photo.webp');background-position:center 12%;}.consultation-hero:before{display:none}.consultation-hero h1{font-size:57px}.consultation-hero-foot{left:8%;right:8%;font-size:7px}.consultation-intro{grid-template-columns:1fr;gap:24px;padding:72px 8%}.consultation-intro h2{font-size:58px}.consultation-form-section{padding:72px 7%}.consultation-form{padding:22px}.form-row{grid-template-columns:1fr;gap:22px;margin-bottom:22px}.consultation-form-heading h2{font-size:58px}}
 .form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
@@ -37,3 +37,37 @@
 .consultation-hero-image{background-size:cover;background-position:center 24%;background-color:#583a2e}
 .consultation-hero-copy h1{max-width:500px}
 @media(max-width:700px){.consultation-hero-image{background-size:cover;background-position:center 24%}}
+
+
+/* Calendly booking embed */
+.calendly-booking-section{
+  background:#f4ede4;
+  color:#583a2e;
+  padding:clamp(64px,8vw,112px) 8%;
+}
+.calendly-booking-heading{
+  max-width:760px;
+  margin:0 auto 34px;
+  text-align:center;
+}
+.calendly-booking-heading h2{
+  font:400 clamp(42px,5vw,68px)/1.05 'Bodoni Moda',Georgia,serif;
+  letter-spacing:-.035em;
+  margin:14px 0 18px;
+}
+.calendly-booking-heading h2 em{color:#a8957f}
+.calendly-booking-heading>p:last-child{
+  max-width:620px;
+  margin:0 auto;
+  line-height:1.8;
+}
+.calendly-inline-widget{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  overflow:hidden;
+}
+@media(max-width:600px){
+  .calendly-booking-section{padding:58px 5%}
+  .calendly-inline-widget{height:850px!important;min-width:0!important}
+}
